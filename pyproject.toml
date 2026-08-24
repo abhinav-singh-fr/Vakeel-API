@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wakeel-vision"
+version = "1.0.0"
+description = "Vakeel Vision is powerful API for contract analysis using Gemini"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.fastapi]

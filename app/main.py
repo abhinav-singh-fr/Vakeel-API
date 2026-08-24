@@ -1,15 +1,26 @@
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
 from app.database import init_db
+from app.routes.contracts import router as contracts_router
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    try:
+        init_db()
+    except Exception as e:
+        print(f"Warning: Failed to initialize database on startup: {e}")
+    yield
+    # Shutdown
 
 app = FastAPI(
     title="Vakeel Vision API",
     description="Vakeel Vision is powerful API for contract analysis using Gemini",
     version="1.0.0",
+    lifespan=lifespan
 )
 
-@app.on_event("startup")
-def startup_event():
-    init_db()
+app.include_router(contracts_router)
 
 @app.get("/")
 async def root():
