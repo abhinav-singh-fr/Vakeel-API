@@ -4,6 +4,8 @@ services:
     container_name: mongodb
     ports:
       - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: mydb
     volumes:
       - mongodb_data:/data/db
 

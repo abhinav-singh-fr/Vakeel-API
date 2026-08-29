@@ -45,7 +45,9 @@ async def upload_contract(file: UploadFile = File(...)):
 
         doc = contract_data.model_dump()
         result = contracts_collection.insert_one(doc)
-        contract_data.id = str(result.inserted_id)
+
+        contract_id = str(result.inserted_id)
+        contract_data.id = contract_id
 
         return {
             "message": "File uploaded and processed successfully.", 

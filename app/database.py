@@ -8,8 +8,16 @@ db = client["mydb"]
 contracts_collection = db["contracts"]
 analysis_collection = db["analysis"]
 
+
 def init_db():
-    # Create indexes for collections if they don't exist
-    contracts_collection.create_index("contract_id", unique=True)
-    analysis_collection.create_index("analysis_id", unique=True)
+    # Remove stale custom indexes created earlier from the broken contract_id / analysis_id setup.
+    for collection, index_name in (
+        (contracts_collection, "contract_id_1"),
+        (analysis_collection, "analysis_id_1"),
+    ):
+        try:
+            collection.drop_index(index_name)
+        except Exception:
+            pass
+        
 
