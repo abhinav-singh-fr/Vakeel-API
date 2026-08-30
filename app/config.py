@@ -14,3 +14,5 @@ MONGODB_URI = os.getenv(
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt"}
 MAX_FILE_SIZE_MB = 10  # Maximum file size in megabytes
 UPLOAD_DIR = "uploads"
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") 
